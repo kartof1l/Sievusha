@@ -157,7 +157,7 @@ func AdminLogin(w http.ResponseWriter, r *http.Request) {
 		email := r.FormValue("email")
 		password := r.FormValue("password")
 
-		if email == "admin@sievusha.ru" && password == "admin123" {
+		if email == "adminka@sievusha.lol" && password == "11112222Kaka" {
 			http.SetCookie(w, &http.Cookie{
 				Name:     "admin_session",
 				Value:    "authenticated",

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Добавление блюда - Кафе Сиевуша</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container" style="max-width:600px; margin:50px auto;">
+        <div style="background:white; padding:30px; border-radius:30px; box-shadow:var(--shadow);">
+            <h1 style="color:var(--primary-dark);">➕ Добавление нового блюда</h1>
+            <form method="POST" action="/admin/create-product" enctype="multipart/form-data">
+                <input type="text" name="name" placeholder="Название блюда" required style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">
+                <input type="number" name="price" placeholder="Цена" required style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">
+                <select name="category_id" required style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">
+                    <option value="">Выберите категорию</option>
+                    <option value="1">Манты</option>
+                    <option value="2">Плов</option>
+                    <option value="3">Самса</option>
+                    <option value="4">Завтраки</option>
+                    <option value="5">Мед</option>
+                </select>
+                <textarea name="description" rows="3" placeholder="Краткое описание" style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;"></textarea>
+                <textarea name="full_desc" rows="5" placeholder="Полное описание" style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;"></textarea>
+                <input type="file" name="image" accept="image/*" required style="margin:10px 0;">
+                <button type="submit" class="btn" style="width:100%; margin-top:10px;">➕ Добавить блюдо</button>
+                <a href="/" class="btn btn-outline" style="width:100%; text-align: center; margin-top:10px;">❌ Отмена</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

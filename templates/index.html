@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>{{getContent "hero_title"}} - Восточная кухня</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">🍯</div>
+                <div class="logo-text editable" data-editable="hero_title" style="cursor: pointer;">{{getContent "hero_title"}}</div>
+            </div>
+            <nav class="nav">
+                <a href="#menu">Меню</a>
+                <a href="#contacts">Контакты</a>
+                {{if .IsAdmin}}
+                    <a href="/admin/logout">Выйти</a>
+                {{end}}
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" id="menu">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+            <h2 style="font-size: 32px;">🍽️ Наше меню</h2>
+            {{if .IsAdmin}}
+            <button class="btn" onclick="openCategoryModal()" style="background: #28a745;">➕ Добавить категорию</button>
+            {{end}}
+        </div>
+        
+        <div class="categories" id="categories-container">
+            <button class="category-btn active" data-category="all">Все</button>
+            {{range .Categories}}
+            <div class="category-item" style="position: relative; display: inline-block;">
+                <button class="category-btn" data-category="{{.Name}}">{{.Name}}</button>
+                {{if $.IsAdmin}}
+                <div class="category-actions" style="position: absolute; top: -10px; right: -10px; display: none; gap: 5px; z-index: 10;">
+                    <button class="edit-category-btn" data-id="{{.ID}}" data-name="{{.Name}}" style="background: #6c757d; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 12px; cursor: pointer;">✏️</button>
+                    <button class="delete-category-btn" data-id="{{.ID}}" data-name="{{.Name}}" style="background: #dc3545; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; font-size: 12px; cursor: pointer;">🗑️</button>
+                </div>
+                {{end}}
+            </div>
+            {{end}}
+        </div>
+        
+        <div class="products-grid">
+            {{range .Products}}
+            <div class="product-card" data-category="{{.Category}}">
+                <div class="product-image">
+                    <img src="{{.ImageURL}}" alt="{{.Name}}">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">{{.Name}}</h3>
+                    <span class="product-category">{{.Category}}</span>
+                    <p class="product-description">{{.Description}}</p>
+                    <div class="product-price">{{.Price}} ₽</div>
+                    <a href="/product/{{.ID}}" class="btn">Подробнее</a>
+                    {{if $.IsAdmin}}
+                    <div style="margin-top: 15px;">
+                        <a href="/admin/edit-product/{{.ID}}" class="btn btn-small" style="background: #6c757d;">✏️ Редактировать</a>
+                        <a href="/admin/delete-product/{{.ID}}" class="btn btn-small" style="background: #dc3545; margin-left: 10px;" onclick="return confirm('Удалить?')">🗑️ Удалить</a>
+                    </div>
+                    {{end}}
+                </div>
+            </div>
+            {{end}}
+            
+            {{if .IsAdmin}}
+            <div class="product-card add-product-card" onclick="location.href='/admin/create-product-page'" style="cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 400px; background: #f9f0e6; border: 2px dashed var(--primary);">
+                <div style="text-align: center;">
+                    <div style="font-size: 64px;">➕</div>
+                    <h3>Добавить блюдо</h3>
+                </div>
+            </div>
+            {{end}}
+        </div>
+    </div>
+
+    <div class="container" id="contacts">
+        <div class="contacts-section">
+            <h2 style="text-align: center;">📞 Свяжитесь с нами</h2>
+            <div class="contacts-grid">
+                <div class="contact-card editable" data-editable="phone">
+                    <div class="contact-icon">📞</div>
+                    <h3>Телефон</h3>
+                    <p class="contact-value">{{getContent "phone"}}</p>
+                </div>
+                <div class="contact-card editable" data-editable="address">
+                    <div class="contact-icon">🏠</div>
+                    <h3>Адрес</h3>
+                    <p class="contact-value">{{getContent "address"}}</p>
+                </div>
+                <div class="contact-card editable" data-editable="work_time">
+                    <div class="contact-icon">⏰</div>
+                    <h3>Часы работы</h3>
+                    <p class="contact-value">{{getContent "work_time"}}</p>
+                </div>
+                <div class="contact-card editable" data-editable="instagram">
+                    <div class="contact-icon">📷</div>
+                    <h3>Instagram</h3>
+                    <p class="contact-value">{{getContent "instagram"}}</p>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=92.511185%2C58.217799&z=15" allowfullscreen></iframe>
+            </div>
+            
+            <div class="route-btn">
+                <a href="https://yandex.ru/maps/?rtext=~58.217799,92.511185&rtt=auto" target="_blank" class="btn">🚗 Построить маршрут</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 class="editable" data-editable="footer_title">{{getContent "hero_title"}}</h3>
+                    <p class="editable" data-editable="footer_subtitle">Восточная кухня и натуральный мед</p>
+                </div>
+                <div>
+                    <h3>Контакты</h3>
+                    <p>📞 <span class="editable" data-editable="phone">{{getContent "phone"}}</span></p>
+                    <p>✉️ <span class="editable" data-editable="email">{{getContent "email"}}</span></p>
+                </div>
+                <div>
+                    <h3>Мы в соцсетях</h3>
+                    <p>📷 <span class="editable" data-editable="instagram">{{getContent "instagram"}}</span></p>
+                    <p>💬 <span class="editable" data-editable="telegram">{{getContent "telegram"}}</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="editable" data-editable="footer_copyright">© 2026 {{getContent "hero_title"}}</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для редактирования текста -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>✏️ Редактирование</h3>
+            <input type="hidden" id="editSection">
+            <textarea id="editContent" rows="6" placeholder="Введите новый текст..."></textarea>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn" onclick="closeModal()">Отмена</button>
+                <button class="btn" onclick="saveContent()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для управления категориями -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h3 id="categoryModalTitle">➕ Добавить категорию</h3>
+            <input type="hidden" id="categoryId">
+            <input type="text" id="categoryName" placeholder="Название категории" style="width: 100%; padding: 12px; margin-bottom: 20px; border: 2px solid var(--secondary); border-radius: 12px;">
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn" onclick="closeCategoryModal()">Отмена</button>
+                <button class="btn" onclick="saveCategory()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    {{if .IsAdmin}}
+    <div class="admin-bar">
+        <label class="switch">
+            <input type="checkbox" id="adminModeToggle" onchange="toggleAdminMode()">
+            <span class="slider"></span>
+        </label>
+        <span class="switch-label">Режим редактирования</span>
+    </div>
+    {{end}}
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

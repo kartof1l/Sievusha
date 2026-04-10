@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Product.Name}} - Кафе Сиевуша</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="/" class="logo">
+                <div class="logo-icon">🍯</div>
+                <div class="logo-text">{{getContent "hero_title"}}</div>
+            </a>
+        </div>
+    </header>
+    <div class="container">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px; background:white; border-radius:30px; padding:40px; margin:40px 0; box-shadow:var(--shadow);">
+            <div><img src="{{.Product.ImageURL}}" style="width:100%; border-radius:20px;"></div>
+            <div>
+                <h1 style="color:var(--primary-dark);">{{.Product.Name}}</h1>
+                <div class="product-price">{{.Product.Price}} ₽</div>
+                <p style="color:var(--text-light); line-height:1.6;">{{.Product.FullDesc}}</p>
+                <div class="contacts-section" style="margin-top:30px;">
+                    <h3>📞 Как заказать</h3>
+                    <p>Телефон: {{getContent "phone"}}</p>
+                    <p>Instagram: {{getContent "instagram"}}</p>
+                </div>
+                <a href="/#contacts" class="btn" style="margin-top:20px;">Связаться</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

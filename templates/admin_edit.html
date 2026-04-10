@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование товара</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container" style="max-width:600px; margin:50px auto;">
+        <div style="background:white; padding:40px; border-radius:30px; box-shadow:var(--shadow);">
+            <h1 style="color:var(--primary-dark);">✏️ Редактирование товара</h1>
+            <form method="POST" action="/admin/edit-product/{{.Product.ID}}" enctype="multipart/form-data">
+                <input type="text" name="name" value="{{.Product.Name}}" required style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">
+                <input type="number" name="price" value="{{.Product.Price}}" required style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">
+                <select name="category_id" style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">
+                    <option value="1" {{if eq .CategoryID 1}}selected{{end}}>Манты</option>
+                    <option value="2" {{if eq .CategoryID 2}}selected{{end}}>Плов</option>
+                    <option value="3" {{if eq .CategoryID 3}}selected{{end}}>Самса</option>
+                    <option value="4" {{if eq .CategoryID 4}}selected{{end}}>Завтраки</option>
+                    <option value="5" {{if eq .CategoryID 5}}selected{{end}}>Мед</option>
+                </select>
+                <textarea name="description" rows="3" placeholder="Краткое описание" style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">{{.Product.Description}}</textarea>
+                <textarea name="full_desc" rows="5" placeholder="Полное описание" style="width:100%; padding:12px; margin:10px 0; border:2px solid var(--secondary); border-radius:12px;">{{.Product.FullDesc}}</textarea>
+                <img src="{{.Product.ImageURL}}" style="max-width:200px; border-radius:12px; margin:10px 0;">
+                <input type="file" name="image" accept="image/*" style="margin:10px 0;">
+                <button type="submit" class="btn">💾 Сохранить</button>
+                <a href="/" class="btn btn-outline">❌ Отмена</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
